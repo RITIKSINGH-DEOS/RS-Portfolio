@@ -132,8 +132,12 @@ export function SpiderCanvas() {
     window.addEventListener("touchmove", onPointerMove, { passive: true });
     window.addEventListener("mouseleave", onPointerLeave);
 
-    // Main animation loop
-    const render = () => {
+    // Main animation loop (capped to ~60fps so 120Hz/144Hz monitors don't over-render)
+    let lastRenderTime = 0;
+    const render = (timestamp: number) => {
+      animId = requestAnimationFrame(render);
+      if (timestamp - lastRenderTime < 16) return;
+      lastRenderTime = timestamp;
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains("dark");
@@ -405,6 +409,12 @@ export function SpiderCanvas() {
       ctx.save();
       ctx.translate(6.5, -2.8);
       ctx.rotate(-0.35);
+      if (isDark) {
+        ctx.beginPath();
+        ctx.ellipse(0.1, 0, 3.3, 1.9, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(96, 165, 250, 0.25)";
+        ctx.fill();
+      }
       // Black outer border
       ctx.beginPath();
       ctx.ellipse(0, 0, 2.8, 1.6, 0, 0, Math.PI * 2);
@@ -414,8 +424,6 @@ export function SpiderCanvas() {
       ctx.beginPath();
       ctx.ellipse(0.1, 0, 2.1, 1.0, 0, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#60a5fa";
-      ctx.shadowBlur = isDark ? 6 : 2;
       ctx.fill();
       ctx.restore();
 
@@ -423,6 +431,12 @@ export function SpiderCanvas() {
       ctx.save();
       ctx.translate(6.5, 2.8);
       ctx.rotate(0.35);
+      if (isDark) {
+        ctx.beginPath();
+        ctx.ellipse(0.1, 0, 3.3, 1.9, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(96, 165, 250, 0.25)";
+        ctx.fill();
+      }
       // Black outer border
       ctx.beginPath();
       ctx.ellipse(0, 0, 2.8, 1.6, 0, 0, Math.PI * 2);
@@ -432,14 +446,10 @@ export function SpiderCanvas() {
       ctx.beginPath();
       ctx.ellipse(0.1, 0, 2.1, 1.0, 0, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#60a5fa";
-      ctx.shadowBlur = isDark ? 6 : 2;
       ctx.fill();
       ctx.restore();
 
       ctx.restore();
-
-      animId = requestAnimationFrame(render);
     };
 
     const handleVisibility = () => {

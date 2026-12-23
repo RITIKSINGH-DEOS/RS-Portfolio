@@ -50,7 +50,7 @@ export const ResumeCard = ({
   };
 
   return (
-    <Card className="group relative flex flex-col p-3.5 sm:p-4 rounded-xl sm:rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.09] bg-white/75 dark:bg-zinc-950/75 backdrop-blur-xl shadow-[0_4px_20px_-2px_rgba(220,38,38,0.10),0_4px_20px_-2px_rgba(37,99,235,0.10),0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_32px_-4px_rgba(220,38,38,0.22),0_8px_28px_-4px_rgba(37,99,235,0.20),0_6px_16px_rgba(0,0,0,0.07)] hover:border-red-500/35 dark:hover:border-blue-400/40 hover:-translate-y-0.5 transition-all duration-300">
+    <Card className="group relative flex flex-col p-3.5 sm:p-4 rounded-xl sm:rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.09] bg-white/85 dark:bg-zinc-950/85 backdrop-blur-sm shadow-[0_4px_20px_-2px_rgba(220,38,38,0.10),0_4px_20px_-2px_rgba(37,99,235,0.10),0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_32px_-4px_rgba(220,38,38,0.22),0_8px_28px_-4px_rgba(37,99,235,0.20),0_6px_16px_rgba(0,0,0,0.07)] hover:border-red-500/35 dark:hover:border-blue-400/40 hover:-translate-y-0.5 transition-all duration-300">
       {/* Spider-Man Base Ambient Lighting (Soft Red & Blue Corner Glows) */}
       <div
         aria-hidden="true"

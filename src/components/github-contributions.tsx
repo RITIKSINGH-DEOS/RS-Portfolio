@@ -221,7 +221,7 @@ export function GithubContributions() {
     const setupCanvas = (countNumber: number) => {
       currentNumberRendered = countNumber;
       const isDark = document.documentElement.classList.contains("dark");
-      currentDpr = Math.min(window.devicePixelRatio || 1, 2);
+      currentDpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       // Sizing: Desktop default is 365px.
       // On narrow mobile devices (<365px available in container), scale proportionally so all 41 columns fit perfectly.
@@ -544,17 +544,15 @@ export function GithubContributions() {
 
             cell.currentAlpha = alpha;
 
-            ctx.save();
-            ctx.shadowColor = cell.glowColor;
-            ctx.shadowBlur = flashBoost > 0 ? 10 : isDark ? 6 : 4;
+            // Fast glow halo without software shadowBlur bottleneck
+            if (isDark || flashBoost > 0) {
+              ctx.fillStyle = cell.color;
+              ctx.globalAlpha = Math.min(1, cell.currentAlpha * (flashBoost > 0 ? 0.35 : 0.22));
+              ctx.fillRect(cell.x - 1, cell.y - 1, cellSize + 2, cellSize + 2);
+            }
             ctx.fillStyle = cell.color;
             ctx.globalAlpha = cell.currentAlpha;
-
-            const r = 1.6;
-            ctx.beginPath();
-            ctx.roundRect(cell.x, cell.y, cellSize, cellSize, r);
-            ctx.fill();
-            ctx.restore();
+            ctx.fillRect(cell.x, cell.y, cellSize, cellSize);
           } else {
             // When not yet drawn or faded, render as inactive background tile
             let baseAlpha = isDark ? 0.35 : 0.45;
@@ -562,10 +560,7 @@ export function GithubContributions() {
               ? SPIDER_COLORS_DARK.empty
               : SPIDER_COLORS_LIGHT.empty;
             ctx.globalAlpha = baseAlpha;
-            const r = 1.4;
-            ctx.beginPath();
-            ctx.roundRect(cell.x, cell.y, cellSize, cellSize, r);
-            ctx.fill();
+            ctx.fillRect(cell.x, cell.y, cellSize, cellSize);
           }
         } else if (cell.isAmbient) {
           // Ambient scattered commit box
@@ -586,10 +581,7 @@ export function GithubContributions() {
 
           ctx.fillStyle = cell.color;
           ctx.globalAlpha = cell.currentAlpha;
-          const r = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(cell.x, cell.y, cellSize, cellSize, r);
-          ctx.fill();
+          ctx.fillRect(cell.x, cell.y, cellSize, cellSize);
         } else {
           // Empty background grid tile
           let baseAlpha = isDark ? 0.35 : 0.45;
@@ -605,10 +597,7 @@ export function GithubContributions() {
 
           ctx.fillStyle = cell.color;
           ctx.globalAlpha = baseAlpha;
-          const r = 1.4;
-          ctx.beginPath();
-          ctx.roundRect(cell.x, cell.y, cellSize, cellSize, r);
-          ctx.fill();
+          ctx.fillRect(cell.x, cell.y, cellSize, cellSize);
         }
       }
 
@@ -662,12 +651,26 @@ export function GithubContributions() {
     };
 
     let isVisible = true;
+    let isTabVisible = !document.hidden;
+    const minFrameTime = 33; // Smooth 30fps cap for background commit matrix
+    let lastFrameTime = 0;
 
     const loop = (timestamp: number) => {
-      if (!isMounted || !isVisible) return;
+      if (!isMounted || !isVisible || !isTabVisible) return;
       animId = requestAnimationFrame(loop);
+      if (timestamp - lastFrameTime < minFrameTime) return;
+      lastFrameTime = timestamp;
       draw(timestamp);
     };
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      cancelAnimationFrame(animId);
+      if (isTabVisible && isVisible && isMounted) {
+        animId = requestAnimationFrame(loop);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     const container = containerRef.current;
     let intersectionObserver: IntersectionObserver | null = null;
@@ -676,7 +679,7 @@ export function GithubContributions() {
         (entries) => {
           for (const entry of entries) {
             isVisible = entry.isIntersecting;
-            if (isVisible && isMounted) {
+            if (isVisible && isTabVisible && isMounted) {
               cancelAnimationFrame(animId);
               animId = requestAnimationFrame(loop);
             } else {
@@ -743,6 +746,7 @@ export function GithubContributions() {
     return () => {
       isMounted = false;
       cancelAnimationFrame(animId);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       intersectionObserver?.disconnect();
       resizeObserver?.disconnect();
       themeObserver.disconnect();

@@ -68,7 +68,7 @@ export function CommitMatrixCanvas() {
 
     const initCanvas = () => {
       const isDark = document.documentElement.classList.contains("dark");
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = container.clientWidth || (typeof window !== "undefined" ? window.innerWidth : 300);
       const height = container.clientHeight || 155;
 
@@ -167,7 +167,7 @@ export function CommitMatrixCanvas() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = container.clientWidth || (canvas.width / dpr);
       const height = container.clientHeight || 155;
       const isDark = document.documentElement.classList.contains("dark");
@@ -374,17 +374,26 @@ export function CommitMatrixCanvas() {
     };
 
     let isVisible = true;
-    const isMobileDevice = typeof window !== "undefined" && (window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches);
-    const minFrameTime = isMobileDevice ? 33 : 16;
+    let isTabVisible = !document.hidden;
+    const minFrameTime = 33; // Smooth 30fps cap for ambient skyline animation
     let lastFrameTime = 0;
 
     const loop = (timestamp: number) => {
-      if (!isVisible) return;
+      if (!isVisible || !isTabVisible) return;
       animId = requestAnimationFrame(loop);
       if (timestamp - lastFrameTime < minFrameTime) return;
       lastFrameTime = timestamp;
       draw(timestamp);
     };
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      cancelAnimationFrame(animId);
+      if (isTabVisible && isVisible) {
+        animId = requestAnimationFrame(loop);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     initCanvas();
     animId = requestAnimationFrame(loop);
@@ -392,7 +401,7 @@ export function CommitMatrixCanvas() {
     const intersectionObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         isVisible = entry.isIntersecting;
-        if (isVisible) {
+        if (isVisible && isTabVisible) {
           cancelAnimationFrame(animId);
           animId = requestAnimationFrame(loop);
         } else {
@@ -426,6 +435,7 @@ export function CommitMatrixCanvas() {
 
     return () => {
       cancelAnimationFrame(animId);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       intersectionObserver.disconnect();
       resizeObserver.disconnect();
       themeObserver.disconnect();

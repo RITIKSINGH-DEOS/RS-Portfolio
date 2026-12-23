@@ -111,12 +111,12 @@ export function ShootingStars() {
         >
           {star.isDiamond ? (
             <DiamondSparkle
-              className="text-foreground/50 dark:text-white/70 drop-shadow-[0_0_5px_rgba(255,255,255,0.7)]"
+              className="text-foreground/50 dark:text-white/70"
               style={{ width: `${star.size}px`, height: `${star.size}px` }}
             />
           ) : (
             <span
-              className="rounded-full bg-foreground/60 dark:bg-white/80 shadow-[0_0_4px_1px_rgba(255,255,255,0.6)]"
+              className="rounded-full bg-foreground/60 dark:bg-white/80"
               style={{ width: `${star.size}px`, height: `${star.size}px` }}
             />
           )}
@@ -218,8 +218,8 @@ export function ShootingStars() {
                 className={cn(
                   "meteor-glint absolute text-foreground dark:text-white pointer-events-none",
                   meteor.type === "hero"
-                    ? "size-3.5 drop-shadow-[0_0_4px_rgba(0,0,0,0.3)] dark:drop-shadow-[0_0_6px_rgba(255,255,255,0.95)] opacity-95"
-                    : "size-2.5 drop-shadow-[0_0_3px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_0_4px_rgba(255,255,255,0.85)] opacity-80"
+                    ? "size-3.5 opacity-95"
+                    : "size-2.5 opacity-80"
                 )}
               />
             )}

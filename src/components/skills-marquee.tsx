@@ -280,19 +280,13 @@ const ROW_2: SkillItem[] = [
 
 function SkillCard({ skill }: { skill: SkillItem }) {
   return (
-    <div className="group/skill relative flex items-center gap-3 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border border-black/[0.07] dark:border-white/[0.08] bg-card/85 dark:bg-zinc-950/80 backdrop-blur-xl hover:border-red-500/40 dark:hover:border-blue-500/40 hover:bg-card dark:hover:bg-zinc-900/95 transition-all duration-300 shadow-sm hover:shadow-[0_4px_22px_-2px_rgba(220,38,38,0.32)] hover:scale-[1.04] active:scale-[0.97] select-none cursor-pointer shrink-0">
-      {/* Spider-Man Ambient Glow behind each card on hover */}
+    <div className="group/skill relative flex items-center gap-3 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border border-black/[0.07] dark:border-white/[0.08] bg-card/95 dark:bg-zinc-950/90 hover:border-red-500/40 dark:hover:border-blue-500/40 hover:bg-card dark:hover:bg-zinc-900/95 transition-colors transition-transform duration-200 shadow-sm hover:shadow-[0_4px_18px_-2px_rgba(220,38,38,0.28)] hover:scale-[1.04] active:scale-[0.97] select-none cursor-pointer shrink-0">
+      {/* Subtle Corner Tech Accent (no continuous ping animations on 48 cards) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-0.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-red-500/25 via-rose-500/10 to-blue-500/25 opacity-0 group-hover/skill:opacity-100 blur-sm transition-opacity duration-300"
-      />
-
-      {/* Subtle Corner Tech Accent */}
-      <div
-        aria-hidden="true"
-        className="absolute top-1.5 right-2 opacity-0 group-hover/skill:opacity-80 transition-opacity duration-200"
+        className="absolute top-1.5 right-2 opacity-0 group-hover/skill:opacity-90 transition-opacity duration-200"
       >
-        <span className="size-1 rounded-full bg-red-500 inline-block animate-ping" />
+        <span className="size-1 rounded-full bg-red-500 inline-block" />
       </div>
 
       {/* Left Icon Container matching reference screenshot */}
@@ -342,14 +336,14 @@ export function SkillsMarquee() {
       >
         <div className="flex flex-col gap-1.5 sm:gap-2">
           {/* Line 1: Right to Left (reverse=false) */}
-          <Marquee pauseOnHover repeat={4} className="[--duration:38s] [--gap:0.75rem] sm:[--gap:1rem]">
+          <Marquee pauseOnHover repeat={2} className="[--duration:38s] [--gap:0.75rem] sm:[--gap:1rem]">
             {ROW_1.map((skill) => (
               <SkillCard key={skill.name} skill={skill} />
             ))}
           </Marquee>
 
           {/* Line 2: Left to Right (reverse=true) */}
-          <Marquee reverse pauseOnHover repeat={4} className="[--duration:38s] [--gap:0.75rem] sm:[--gap:1rem]">
+          <Marquee reverse pauseOnHover repeat={2} className="[--duration:38s] [--gap:0.75rem] sm:[--gap:1rem]">
             {ROW_2.map((skill) => (
               <SkillCard key={skill.name} skill={skill} />
             ))}
