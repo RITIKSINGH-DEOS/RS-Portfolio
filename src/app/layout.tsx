@@ -129,7 +129,18 @@ const jsonLd = {
         DATA.contact.social.GitHub.url,
         DATA.contact.social.LinkedIn.url,
         DATA.contact.social.WhatsApp.url,
+        "https://youtoogrow.ritiksingh.in",
       ],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://youtoogrow.ritiksingh.in/#organization",
+      "name": "YouTooGrow",
+      "url": "https://youtoogrow.ritiksingh.in",
+      "description": "YouTube Marketing Agency founded by Ritik Singh.",
+      "founder": {
+        "@id": `${DATA.url}/#person`,
+      },
     },
     {
       "@type": "ItemList",

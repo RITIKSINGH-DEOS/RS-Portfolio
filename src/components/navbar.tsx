@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 export default function Navbar() {
@@ -105,6 +106,27 @@ export default function Navbar() {
               </Tooltip>
             </DockIcon>
           ))}
+        <DockIcon>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href="https://youtoogrow.ritiksingh.in"
+                target="_blank"
+                rel="noopener"
+                aria-label="YouTooGrow - YouTube Marketing Agency"
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "icon" }),
+                  "size-10 rounded-full text-foreground/80 group-hover/dock-icon:text-red-500 dark:group-hover/dock-icon:text-blue-400 group-hover/dock-icon:bg-gradient-to-tr group-hover/dock-icon:from-red-500/20 group-hover/dock-icon:to-blue-500/20 group-hover/dock-icon:shadow-[0_0_16px_rgba(220,38,38,0.5)] transition-all duration-200"
+                )}
+              >
+                <TrendingUp className="size-4 transition-transform duration-200 group-hover/dock-icon:scale-125" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent className="hidden sm:block border border-red-500/30 bg-background text-foreground shadow-[0_4px_16px_rgba(220,38,38,0.25)]">
+              <p>YouTooGrow</p>
+            </TooltipContent>
+          </Tooltip>
+        </DockIcon>
         <Separator orientation="vertical" className="h-2/3 my-auto w-[1.5px] bg-gradient-to-b from-red-500/60 via-blue-500/60 to-red-500/60 transition-all duration-300 group-hover/dock:scale-y-110 group-hover/dock:opacity-90" />
         <DockIcon>
           <Tooltip>

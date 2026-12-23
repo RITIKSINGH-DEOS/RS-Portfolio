@@ -70,6 +70,15 @@ export function FooterSignature() {
         </a>
         <span className="text-muted-foreground/40">·</span>
         <a
+          href="https://youtoogrow.ritiksingh.in"
+          target="_blank"
+          rel="noopener"
+          className="hover:text-red-500 transition-colors"
+        >
+          YouTooGrow
+        </a>
+        <span className="text-muted-foreground/40">·</span>
+        <a
           href={DATA.contact.social.WhatsApp.url}
           target="_blank"
           rel="noopener noreferrer"
